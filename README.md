@@ -1,5 +1,7 @@
 # APIvault
 
+[Live dashboard](https://apivault-frontend.onrender.com/) · [API documentation](https://apivault-backend.onrender.com/docs) · [API health](https://apivault-backend.onrender.com/api/v1/utils/health-check/)
+
 APIvault is a modern, high-performance full-stack web application built with a Python (FastAPI) backend and a React (TypeScript + Vite + Tailwind CSS) frontend.
 
 ## 🚀 Features
