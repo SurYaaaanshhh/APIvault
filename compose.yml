@@ -1,7 +1,7 @@
 services:
 
   db:
-    image: postgres:18
+    image: pgvector/pgvector:pg18-trixie
     restart: always
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
@@ -74,6 +74,14 @@ services:
       - POSTGRES_USER=${POSTGRES_USER?Variable not set}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD?Variable not set}
       - SENTRY_DSN=${SENTRY_DSN}
+      - DATABASE_URL=${DATABASE_URL:-}
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o-mini}
+      - LLM_API_BASE_URL=${LLM_API_BASE_URL:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-text-embedding-3-small}
+      - AI_ALLOWED_HOSTS=${AI_ALLOWED_HOSTS:-[]}
+      - AI_REQUIRE_APPROVAL_FOR_EXECUTION=${AI_REQUIRE_APPROVAL_FOR_EXECUTION:-true}
 
   backend:
     image: '${DOCKER_IMAGE_BACKEND?Variable not set}:${TAG-latest}'
@@ -107,9 +115,17 @@ services:
       - POSTGRES_USER=${POSTGRES_USER?Variable not set}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD?Variable not set}
       - SENTRY_DSN=${SENTRY_DSN}
+      - DATABASE_URL=${DATABASE_URL:-}
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o-mini}
+      - LLM_API_BASE_URL=${LLM_API_BASE_URL:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-text-embedding-3-small}
+      - AI_ALLOWED_HOSTS=${AI_ALLOWED_HOSTS:-[]}
+      - AI_REQUIRE_APPROVAL_FOR_EXECUTION=${AI_REQUIRE_APPROVAL_FOR_EXECUTION:-true}
 
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/utils/health-check/"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/utils/health-check/', timeout=3)"]
       interval: 10s
       timeout: 5s
       retries: 5

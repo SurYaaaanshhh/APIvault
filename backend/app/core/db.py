@@ -1,4 +1,5 @@
 from sqlalchemy.engine import Engine
+from sqlalchemy import inspect, text
 from sqlmodel import Session, create_engine, select
 
 from app import crud
@@ -37,6 +38,19 @@ def init_db(session: Session) -> None:
 
     # Create tables in PostgreSQL if they do not exist yet
     SQLModel.metadata.create_all(engine)
+
+    if engine.dialect.name == "sqlite":
+        inspector = inspect(engine)
+        if "apidocument" in inspector.get_table_names():
+            columns = {column["name"] for column in inspector.get_columns("apidocument")}
+            if "content" not in columns:
+                with engine.begin() as connection:
+                    connection.execute(
+                        text(
+                            "ALTER TABLE apidocument "
+                            "ADD COLUMN content TEXT NOT NULL DEFAULT ''"
+                        )
+                    )
 
     user = session.exec(
         select(User).where(User.email == settings.FIRST_SUPERUSER)

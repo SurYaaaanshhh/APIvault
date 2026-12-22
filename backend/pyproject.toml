@@ -19,6 +19,13 @@ dependencies = [
     "sentry-sdk[fastapi]>=2.63.0,<3.0.0",
     "pyjwt<3.0.0,>=2.13.0",
     "pwdlib[argon2,bcrypt]>=0.3.0",
+    "openai>=1.0.0,<3.0.0",
+    "langchain>=0.3.0,<1.0.0",
+    "langgraph>=0.2.0,<1.0.0",
+    "mcp>=1.2.0,<2.0.0",
+    "pgvector>=0.3.0,<1.0.0",
+    "pypdf>=5.1.0,<7.0.0",
+    "reportlab>=4.4,<5.0",
 ]
 
 [dependency-groups]

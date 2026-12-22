@@ -98,6 +98,20 @@ class Settings(BaseSettings):
 
     EMAIL_RESET_TOKEN_EXPIRE_HOURS: int = 48
 
+    # AI and RAG configuration
+    LLM_PROVIDER: str = "openai"
+    LLM_MODEL: str = "gpt-4o-mini"
+    LLM_API_BASE_URL: str | None = None
+    OPENAI_API_KEY: str | None = None
+    EMBEDDING_MODEL: str = "text-embedding-3-small"
+    LLM_TEMPERATURE: float = 0.2
+    LLM_TIMEOUT_SECONDS: float = 60
+    LLM_MAX_RETRIES: int = 2
+    AI_RATE_LIMIT_PER_MINUTE: int = 30
+    AI_MAX_FILE_SIZE_MB: int = 10
+    AI_ALLOWED_HOSTS: list[str] | str = []
+    AI_REQUIRE_APPROVAL_FOR_EXECUTION: bool = True
+
     @computed_field  # type: ignore[prop-decorator]
     @property
     def emails_enabled(self) -> bool:
