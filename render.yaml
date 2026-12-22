@@ -1,6 +1,8 @@
 services:
   # Backend FastAPI Web Service
   - type: web
+    branch: main
+    autoDeployTrigger: commit
     name: apivault-backend
     plan: free
     runtime: docker
@@ -53,6 +55,8 @@ services:
 
   # Frontend Static Site
   - type: web
+    branch: main
+    autoDeployTrigger: commit
     name: apivault-frontend
     runtime: static
     buildCommand: "cd frontend && npm install && npm run build"

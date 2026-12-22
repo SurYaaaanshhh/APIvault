@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router"
 import { Bot, FileText, FlaskConical, Send, Upload } from "lucide-react"
 import { useEffect, useState } from "react"
 
+import { OpenAPI } from "@/client"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -28,7 +29,7 @@ function AIDashboard() {
   const [documents, setDocuments] = useState<DocumentItem[]>([])
   const [testCases, setTestCases] = useState<TestCaseItem[]>([])
   const [executions, setExecutions] = useState<ExecutionItem[]>([])
-  const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:8000"
+  const apiUrl = OpenAPI.BASE
 
   async function refreshData() {
     const token = localStorage.getItem("access_token")
@@ -97,7 +98,7 @@ function AIDashboard() {
     setLoading(true)
     try {
       const token = localStorage.getItem("access_token")
-      const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:8000"}/api/v1/ai/chat`, {
+      const response = await fetch(`${apiUrl}/api/v1/ai/chat`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

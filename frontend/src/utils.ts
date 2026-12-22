@@ -6,7 +6,7 @@ function extractErrorMessage(err: any): string {
 
   if (err instanceof AxiosError) {
     if (err.message === "Network Error") {
-      return "Network Error: Server is waking up (Render cold start). Please wait ~30 seconds and try again."
+      return "Could not reach the API. Check your connection or try again later."
     }
     return err.message
   }
