@@ -7,3 +7,8 @@ node_modules/
 /playwright/.cache/
 .DS_Store
 *.db
+
+# Local environment and backup files
+.env
+.env.*
+!.env.example
